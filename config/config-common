@@ -4,70 +4,43 @@ CONFIG_PACKAGE_dnsmasq-full=y
 CONFIG_PACKAGE_luci-app-firewall=y
 CONFIG_PACKAGE_bash=y
 CONFIG_PACKAGE_ethtool=y
-CONFIG_PACKAGE_automount=y
 CONFIG_PACKAGE_autocore-arm=y
-### Luci
+
+### Luci 极简中文界面
 CONFIG_PACKAGE_luci=y
 CONFIG_LUCI_LANG_zh_Hans=y
-### Kernel Modules
+
+### DAED 核心内核 eBPF & BTF 支持
+CONFIG_KERNEL_BPF_EVENTS=y
+CONFIG_KERNEL_BPF_SYSCALL=y
+CONFIG_KERNEL_CGROUPS=y
+CONFIG_KERNEL_CGROUP_BPF=y
+CONFIG_KERNEL_DEBUG_INFO=y
+CONFIG_KERNEL_DEBUG_INFO_BTF=y
+CONFIG_KERNEL_DEBUG_INFO_REDUCED=n
+CONFIG_KERNEL_FTRACE=y
+CONFIG_KERNEL_FTRACE_SYSCALLS=y
+CONFIG_KERNEL_KPROBES=y
+CONFIG_KERNEL_NET_CLS_BPF=y
+CONFIG_KERNEL_NET_ACT_BPF=y
+CONFIG_PACKAGE_kmod-sched-bpf=y
+CONFIG_PACKAGE_kmod-ebpf-ipv4=y
+CONFIG_PACKAGE_kmod-ebpf-ipv6=y
 CONFIG_PACKAGE_kmod-nft-socket=y
-CONFIG_PACKAGE_kmod-usb-net-rndis=y
-CONFIG_PACKAGE_kmod-usb-net=y
-CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
-### Utilities
-CONFIG_PACKAGE_fdisk=y
-CONFIG_PACKAGE_cfdisk=y
-CONFIG_PACKAGE_htop=y
-CONFIG_PACKAGE_iperf3=y
+
+### 基础网络与排障工具（精简体积，适配 512MB 内存）
 CONFIG_PACKAGE_iputils-ping=y
-CONFIG_PACKAGE_less=y
-CONFIG_PACKAGE_lsblk=y
-CONFIG_PACKAGE_lscpu=y
-CONFIG_PACKAGE_lsof=y
 CONFIG_PACKAGE_openssh-sftp-server=y
-CONFIG_PACKAGE_pciutils=y
-CONFIG_PACKAGE_rename=y
-CONFIG_PACKAGE_rsync=y
-CONFIG_PACKAGE_sed=y
-CONFIG_PACKAGE_unzip=y
-CONFIG_PACKAGE_usbutils=y
-CONFIG_PACKAGE_vim=y
 CONFIG_PACKAGE_wget-ssl=y
-CONFIG_PACKAGE_wpad-openssl=y
+CONFIG_PACKAGE_ca-bundle=y
+CONFIG_PACKAGE_ca-certificates=y
+
 ### OpenSSL
-CONFIG_OPENSSL_ENGINE=y
 CONFIG_OPENSSL_OPTIMIZE_SPEED=y
 CONFIG_OPENSSL_WITH_ASM=y
-CONFIG_PACKAGE_libopenssl-afalg=y
 CONFIG_PACKAGE_libopenssl-conf=y
-CONFIG_PACKAGE_libopenssl-devcrypto=y
-CONFIG_PACKAGE_libopenssl-legacy=y
-CONFIG_PACKAGE_openssl-util=y
-# CONFIG_PACKAGE_libopenssl-padlock is not set
-# CONFIG_OPENSSL_WITH_ERROR_MESSAGES is not set
-### GNU Core Utilities
-CONFIG_PACKAGE_coreutils=y
-CONFIG_PACKAGE_coreutils-cat=y
-CONFIG_PACKAGE_coreutils-chmod=y
-CONFIG_PACKAGE_coreutils-chown=y
-CONFIG_PACKAGE_coreutils-chroot=y
-CONFIG_PACKAGE_coreutils-cp=y
-CONFIG_PACKAGE_coreutils-base64=y
-CONFIG_PACKAGE_coreutils-date=y
-CONFIG_PACKAGE_coreutils-dd=y
-CONFIG_PACKAGE_coreutils-dircolors=y
-CONFIG_PACKAGE_coreutils-ls=y
-CONFIG_PACKAGE_coreutils-mkdir=y
-CONFIG_PACKAGE_coreutils-mv=y
-CONFIG_PACKAGE_coreutils-nproc=y
-CONFIG_PACKAGE_coreutils-rm=y
-CONFIG_PACKAGE_coreutils-sha1sum=y
-CONFIG_PACKAGE_coreutils-sha512sum=y
-CONFIG_PACKAGE_coreutils-sleep=y
-CONFIG_PACKAGE_coreutils-timeout=y
-CONFIG_PACKAGE_coreutils-truncate=y
-CONFIG_PACKAGE_coreutils-nano=y
-CONFIG_ZLIB_OPTIMIZE_SPEED=y
-### Zram
+
+### 512MB 内存必需：ZRAM 内存压缩交换（保护板载 NAND）
+CONFIG_PACKAGE_kmod-zram=y
 CONFIG_PACKAGE_zram-swap=y
 CONFIG_ZRAM_DEF_COMP_LZ4=y
